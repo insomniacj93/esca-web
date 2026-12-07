@@ -6,13 +6,24 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Esca · S.O.S.</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D2238">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
 <style>
   :root { --sos: #B01E1E; --navy: #0D2238; --cal: #F5F3EE; --muted: #4E6175; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--cal); color: var(--navy); }
-  header { background: var(--sos); color: #fff; padding: 18px 20px 20px; }
-  header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: .5px; }
-  header p { margin: 4px 0 0; font-size: 16px; }
+  .brand { background: var(--navy); color: var(--cal); }
+  .brand .in { max-width: 640px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; background: #15304D; }
+  .brand b { display: block; font: 800 28px/1 "Bricolage Grotesque", Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+  .brand small { display: block; margin-top: 3px; font-size: 13px; color: #8DB6DE; }
+  .alert { background: var(--sos); color: #fff; }
+  .alert .in { max-width: 640px; margin: 0 auto; padding: 16px 16px 18px; }
+  .alert h1 { margin: 0; font: 800 30px/1.1 "Bricolage Grotesque", Inter, system-ui, sans-serif; letter-spacing: .02em; }
+  .alert p { margin: 6px 0 0; font-size: 18px; font-weight: 600; }
   main { max-width: 640px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 14px; }
   .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(13,34,56,.12); }
   .label { font-size: 12px; font-weight: 700; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; }
@@ -31,8 +42,14 @@
 </head>
 <body>
 <header>
-  <h1>S.O.S.</h1>
-  <p id="who">…</p>
+  <div class="brand"><div class="in">
+    <img src="logo.svg" alt="" width="48" height="48">
+    <div><b>Esca</b><small id="tagline">Previsão de pesca</small></div>
+  </div></div>
+  <div class="alert"><div class="in">
+    <h1>S.O.S.</h1>
+    <p id="who">…</p>
+  </div></div>
 </header>
 <main>
   <div id="state" class="card"><span id="stateText">…</span></div>
@@ -63,15 +80,15 @@
 <script>
 (function () {
   var T = {
-    pt: { who: '{name} pediu ajuda.', whoAnon: 'Alguém pediu ajuda.', loading: 'A carregar a posição…', bad: 'Este link não é válido ou expirou.', noToken: 'Esta página mostra a posição de quem ativou o S.O.S. na Esca. Abre o link completo que recebeste por SMS.',
+    pt: { tagline: 'Previsão de pesca', who: '{name} precisa de ajuda.', whoAnon: 'Alguém precisa de ajuda.', loading: 'A carregar a posição…', bad: 'Este link não é válido ou expirou.', noToken: 'Esta página mostra a posição de quem ativou o S.O.S. na Esca. Abre o link completo que recebeste por SMS.',
           ended: 'O S.O.S. foi terminado às {time}. A posição já não é partilhada.', noPos: 'Ainda sem posição. A página atualiza sozinha.',
           pos: 'Última posição · GPS', at: 'Às {time} · precisão {m} m', atNoAcc: 'Às {time}', stale: 'Posição antiga (última conhecida)', old: 'Sem atualização há {min} min',
           call: 'Ligar 112', map: 'Abrir no Google Maps', trail: 'Posições anteriores', foot: 'Atualiza a cada 20 segundos', offline: 'Sem ligação. A tentar outra vez…' },
-    es: { who: '{name} ha pedido ayuda.', whoAnon: 'Alguien ha pedido ayuda.', loading: 'Cargando la posición…', bad: 'Este enlace no es válido o ha caducado.', noToken: 'Esta página muestra la posición de quien ha activado el S.O.S. en Esca. Abre el enlace completo que has recibido por SMS.',
+    es: { tagline: 'Pronóstico de pesca', who: '{name} necesita ayuda.', whoAnon: 'Alguien necesita ayuda.', loading: 'Cargando la posición…', bad: 'Este enlace no es válido o ha caducado.', noToken: 'Esta página muestra la posición de quien ha activado el S.O.S. en Esca. Abre el enlace completo que has recibido por SMS.',
           ended: 'El S.O.S. terminó a las {time}. La posición ya no se comparte.', noPos: 'Aún sin posición. La página se actualiza sola.',
           pos: 'Última posición · GPS', at: 'A las {time} · precisión {m} m', atNoAcc: 'A las {time}', stale: 'Posición antigua (última conocida)', old: 'Sin actualizar desde hace {min} min',
           call: 'Llamar al 112', map: 'Abrir en Google Maps', trail: 'Posiciones anteriores', foot: 'Se actualiza cada 20 segundos', offline: 'Sin conexión. Reintentando…' },
-    en: { who: '{name} has asked for help.', whoAnon: 'Someone has asked for help.', loading: 'Loading position…', bad: 'This link is not valid or has expired.', noToken: 'This page shows the position of someone who has triggered S.O.S. in Esca. Open the full link you received by text message.',
+    en: { tagline: 'Fishing forecast', who: '{name} needs help.', whoAnon: 'Someone needs help.', loading: 'Loading position…', bad: 'This link is not valid or has expired.', noToken: 'This page shows the position of someone who has triggered S.O.S. in Esca. Open the full link you received by text message.',
           ended: 'The S.O.S. was ended at {time}. The position is no longer shared.', noPos: 'No position yet. This page updates by itself.',
           pos: 'Latest position · GPS', at: 'At {time} · accuracy {m} m', atNoAcc: 'At {time}', stale: 'Old position (last known)', old: 'Not updated for {min} min',
           call: 'Call 112', map: 'Open in Google Maps', trail: 'Earlier positions', foot: 'Updates every 20 seconds', offline: 'No connection. Retrying…' }
@@ -84,6 +101,7 @@
   function $(id) { return document.getElementById(id); }
   function time(iso) { return new Date(iso).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); }
 
+  $('tagline').textContent = t.tagline;
   $('call').textContent = t.call;
   $('gmaps').textContent = t.map;
   $('posLabel').textContent = t.pos;
@@ -136,7 +154,7 @@
   }
 
   function load() {
-    if (!token) { $('who').textContent = 'Esca'; show(t.noToken, false); return; }
+    if (!token) { $('who').textContent = ''; show(t.noToken, false); return; }
     if (!/^[0-9a-f]{32}$/.test(token) || !cfg.url || !cfg.anonKey) { render(null); return; }
     fetch(cfg.url + '/rest/v1/rpc/sos_public', {
       method: 'POST',
