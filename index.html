@@ -63,15 +63,15 @@
 <script>
 (function () {
   var T = {
-    pt: { who: '{name} pediu ajuda.', whoAnon: 'Alguém pediu ajuda.', loading: 'A carregar a posição…', bad: 'Este link não é válido ou expirou.',
+    pt: { who: '{name} pediu ajuda.', whoAnon: 'Alguém pediu ajuda.', loading: 'A carregar a posição…', bad: 'Este link não é válido ou expirou.', noToken: 'Esta página mostra a posição de quem ativou o S.O.S. na Esca. Abre o link completo que recebeste por SMS.',
           ended: 'O S.O.S. foi terminado às {time}. A posição já não é partilhada.', noPos: 'Ainda sem posição. A página atualiza sozinha.',
           pos: 'Última posição · GPS', at: 'Às {time} · precisão {m} m', atNoAcc: 'Às {time}', stale: 'Posição antiga (última conhecida)', old: 'Sem atualização há {min} min',
           call: 'Ligar 112', map: 'Abrir no Google Maps', trail: 'Posições anteriores', foot: 'Atualiza a cada 20 segundos', offline: 'Sem ligação. A tentar outra vez…' },
-    es: { who: '{name} ha pedido ayuda.', whoAnon: 'Alguien ha pedido ayuda.', loading: 'Cargando la posición…', bad: 'Este enlace no es válido o ha caducado.',
+    es: { who: '{name} ha pedido ayuda.', whoAnon: 'Alguien ha pedido ayuda.', loading: 'Cargando la posición…', bad: 'Este enlace no es válido o ha caducado.', noToken: 'Esta página muestra la posición de quien ha activado el S.O.S. en Esca. Abre el enlace completo que has recibido por SMS.',
           ended: 'El S.O.S. terminó a las {time}. La posición ya no se comparte.', noPos: 'Aún sin posición. La página se actualiza sola.',
           pos: 'Última posición · GPS', at: 'A las {time} · precisión {m} m', atNoAcc: 'A las {time}', stale: 'Posición antigua (última conocida)', old: 'Sin actualizar desde hace {min} min',
           call: 'Llamar al 112', map: 'Abrir en Google Maps', trail: 'Posiciones anteriores', foot: 'Se actualiza cada 20 segundos', offline: 'Sin conexión. Reintentando…' },
-    en: { who: '{name} has asked for help.', whoAnon: 'Someone has asked for help.', loading: 'Loading position…', bad: 'This link is not valid or has expired.',
+    en: { who: '{name} has asked for help.', whoAnon: 'Someone has asked for help.', loading: 'Loading position…', bad: 'This link is not valid or has expired.', noToken: 'This page shows the position of someone who has triggered S.O.S. in Esca. Open the full link you received by text message.',
           ended: 'The S.O.S. was ended at {time}. The position is no longer shared.', noPos: 'No position yet. This page updates by itself.',
           pos: 'Latest position · GPS', at: 'At {time} · accuracy {m} m', atNoAcc: 'At {time}', stale: 'Old position (last known)', old: 'Not updated for {min} min',
           call: 'Call 112', map: 'Open in Google Maps', trail: 'Earlier positions', foot: 'Updates every 20 seconds', offline: 'No connection. Retrying…' }
@@ -136,6 +136,7 @@
   }
 
   function load() {
+    if (!token) { $('who').textContent = 'Esca'; show(t.noToken, false); return; }
     if (!/^[0-9a-f]{32}$/.test(token) || !cfg.url || !cfg.anonKey) { render(null); return; }
     fetch(cfg.url + '/rest/v1/rpc/sos_public', {
       method: 'POST',
