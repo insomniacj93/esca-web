@@ -1,1 +1,1 @@
-Página pública do link do S.O.S. da Esca. Gerada a partir do repositório principal (web/sos).
+Páginas públicas da Esca (geradas a partir de web/ no repositório principal): início e S.O.S. em /sos/.
