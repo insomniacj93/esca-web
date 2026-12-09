@@ -1,0 +1,9 @@
+# SEO DESLIGADO durante a beta fechada: nenhum motor de busca indexa o site.
+User-agent: *
+Disallow: /
+
+# Para ligar o SEO, trocar as linhas acima por estas (e apagar o <meta name="robots"> das páginas):
+# User-agent: *
+# Allow: /
+# Disallow: /sos/
+# Sitemap: https://esca.elvasupport.com/sitemap.xml

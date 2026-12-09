@@ -2,13 +2,28 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esca · Previsão de pesca</title>
-<meta name="description" content="Previsão de pesca para Portugal e Espanha, do mar às barragens: a melhor hora, a atividade de cada espécie e a isca certa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esca · Previsão de pesca em Elvas, Alentejo e Badajoz</title>
+<meta name="description" content="App de previsão de pesca para o Caia, o Guadiana, o Alqueva e as barragens da raia de Elvas e Badajoz: a melhor hora, a atividade de cada espécie e a isca certa.">
+<!-- SEO DESLIGADO (beta fechada). Para ligar: apagar a linha «robots» abaixo e trocar o robots.txt pela versão comentada nele. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://esca.elvasupport.com/">
+<link rel="alternate" hreflang="pt" href="https://esca.elvasupport.com/?lang=pt">
+<link rel="alternate" hreflang="es" href="https://esca.elvasupport.com/?lang=es">
+<link rel="alternate" hreflang="en" href="https://esca.elvasupport.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://esca.elvasupport.com/">
+<!-- Público local: Elvas e arredores (Alto Alentejo) e o lado espanhol (Badajoz, Extremadura) -->
+<meta name="geo.region" content="PT-12">
+<meta name="geo.placename" content="Elvas">
+<meta name="geo.position" content="38.8814;-7.1630">
+<meta name="ICBM" content="38.8814, -7.1630">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0D2238">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Esca">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Esca · Previsão de pesca">
 <meta property="og:description" content="Vê a semana toda: a melhor hora para pescar, a atividade de cada espécie e a isca certa. Portugal e Espanha.">
 <meta property="og:url" content="https://esca.elvasupport.com/">
@@ -18,58 +33,264 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #0D2238; color: #F5F3EE; min-height: 100vh; display: flex; flex-direction: column; }
-  main { flex: 1; max-width: 640px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 22px; }
-  .lockup { display: flex; align-items: center; gap: 18px; }
-  .lockup img { width: 88px; height: 88px; border-radius: 22px; background: #15304D; }
-  h1 { margin: 0; font: 800 64px/0.95 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -.02em; }
-  .tag { margin: 4px 0 0; color: #8DB6DE; font-weight: 600; }
-  p { margin: 0; color: #C3D2E0; }
-  ul { margin: 0; padding-left: 20px; color: #C3D2E0; display: grid; gap: 6px; }
-  .soon { background: #15304D; border-radius: 16px; padding: 16px 18px; color: #F5F3EE; font-weight: 600; }
-  .legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
-  .legal a { color: #8DB6DE; }
-  footer { height: 10px; background: linear-gradient(90deg, #F26B3A 0 33%, #E3D232 33% 66%, #2E7D5B 66%); }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/app-hoje.webp">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Esca",
+  "alternateName": "Esca · Previsão de pesca",
+  "url": "https://esca.elvasupport.com/",
+  "image": "https://esca.elvasupport.com/og.png",
+  "description": "Previsão de pesca por espécie e hora a hora para o Caia, o Guadiana, o Alqueva e as barragens da raia de Elvas e Badajoz.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Android",
+  "inLanguage": ["pt-PT", "es-ES", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "areaServed": [
+    { "@type": "City", "name": "Elvas" },
+    { "@type": "City", "name": "Campo Maior" },
+    { "@type": "City", "name": "Badajoz" },
+    { "@type": "AdministrativeArea", "name": "Alentejo" },
+    { "@type": "AdministrativeArea", "name": "Extremadura" },
+    { "@type": "Country", "name": "Portugal" },
+    { "@type": "Country", "name": "España" }
+  ],
+  "publisher": { "@type": "Person", "name": "António Martins", "address": { "@type": "PostalAddress", "addressLocality": "Elvas", "addressCountry": "PT" } }
+}
+</script>
 </head>
 <body>
-<main>
-  <div class="lockup">
-    <img src="logo.svg" alt="" width="88" height="88">
-    <div><h1>Esca</h1><p class="tag" id="tag">Previsão de pesca</p></div>
-  </div>
-  <p id="intro"></p>
-  <ul id="list"></ul>
-  <div class="soon" id="soon"></div>
-  <nav class="legal"><a id="lp" href="privacidade/">Privacidade</a><a id="lt" href="termos/">Termos</a><a id="ld" href="apagar-conta/">Apagar conta</a></nav>
+
+<!-- Fixed background: slow aurora in the brand colours, and a light grain on top (never on scrolling layers) -->
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Esca"><img src="logo.svg" alt="" width="34" height="34"><span>Esca</span></a>
+  <nav class="links">
+    <a href="#funcoes" data-i18n="nav.features">Funcionalidades</a>
+    <a href="#grupos" data-i18n="nav.groups">Grupos</a>
+    <a href="#sos" data-i18n="nav.sos">S.O.S.</a>
+    <a href="#instalar" data-i18n="nav.install">Instalar</a>
+    <a href="#perguntas" data-i18n="nav.faq">Perguntas</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma"><button data-l="pt">PT</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <a class="btn btn-sm btn-main" href="#instalar" data-i18n="cta.download">Descarregar</a>
+</header>
+
+<main id="top">
+
+  <!-- Hero: the promise on the left, the real share card on the right (tilts with the pointer) -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Acesso antecipado · Android</p>
+      <h1 class="reveal" data-i18n-html="hero.title">Sabe quando vale a pena <em>ir à pesca.</em></h1>
+      <p class="lead reveal" data-i18n="hero.lead">A atividade de cada espécie, hora a hora, nos locais onde pescas. Escolhe o dia, a hora e a isca com base em dados, antes de saíres de casa.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-main" href="#instalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-i18n="cta.android">Descarregar para Android</span></a>
+        <a class="btn btn-glass" href="#funcoes" data-i18n="cta.how">Conhecer a app</a>
+      </div>
+    </div>
+    <div class="hero-art" id="tilt">
+      <div class="tilt">
+        <div class="phone"><img src="img/app-hoje.webp" width="1236" height="2580" alt="" data-i18n-alt="alt.today"></div>
+        <div class="glass chip chip-a"><img src="img/widget-pequeno.webp" width="510" height="510" alt="" data-i18n-alt="alt.widget"></div>
+        <div class="glass chip chip-b"><b>14:00 - 16:00</b><span data-i18n="hero.chip">Melhor janela da tarde · 94%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The activity scale: the one thing every screen of the app shares -->
+  <section class="scale" id="escala">
+    <h2 class="reveal" data-i18n="scale.title">Uma percentagem que resume o dia de pesca.</h2>
+    <div class="bar reveal" id="bar">
+      <span style="--c:#E5484D;--w:30"><b data-i18n="lv.mau">Mau</b><small>0</small></span>
+      <span style="--c:#D9601C;--w:20"><b data-i18n="lv.fraco">Fraco</b><small>30</small></span>
+      <span style="--c:#EBCF2E;--w:15"><b data-i18n="lv.razoavel">Razoável</b><small>50</small></span>
+      <span style="--c:#9CCB4A;--w:15"><b data-i18n="lv.bom">Bom</b><small>65</small></span>
+      <span style="--c:#3DBA6A;--w:15"><b data-i18n="lv.muitobom">Muito bom</b><small>80</small></span>
+      <span style="--c:#D4A52A;--w:5" class="gold"><b data-i18n="lv.excecional">Excecional</b><small>95</small></span>
+      <i class="marker" aria-hidden="true"><em>86</em></i>
+    </div>
+    <ul class="bar-legend" aria-hidden="true">
+      <li style="--c:#E5484D" data-i18n="lv.mau">Mau</li><li style="--c:#D9601C" data-i18n="lv.fraco">Fraco</li><li style="--c:#EBCF2E" data-i18n="lv.razoavel">Razoável</li>
+      <li style="--c:#9CCB4A" data-i18n="lv.bom">Bom</li><li style="--c:#3DBA6A" data-i18n="lv.muitobom">Muito bom</li><li style="--c:#D4A52A" data-i18n="lv.excecional">Excecional</li>
+    </ul>
+    <p class="note reveal" data-i18n="scale.note">Temperatura do ar e da água, pressão atmosférica, vento, nuvens, chuva e luz. A Esca pondera cada fator para cada espécie e traduz o resultado numa percentagem de atividade, de Mau a Excecional. Não é uma garantia de capturas, mas indica com clareza quando e onde as probabilidades estão a teu favor.</p>
+  </section>
+
+  <!-- Features: bento with five cells, each with its own visual -->
+  <section class="features" id="funcoes">
+    <h2 class="reveal" data-i18n="feat.title">Tudo o que precisas de saber antes de sair de casa.</h2>
+    <div class="bento">
+      <article class="cell c-week reveal">
+        <div class="txt"><h3 data-i18n="feat.week.t">14 dias, hora a hora</h3><p data-i18n="feat.week.p">Encontra o melhor dia da quinzena e as janelas mais ativas da manhã e da tarde.</p></div>
+        <img class="shot" src="img/app-semana.webp" width="1116" height="930" alt="" data-i18n-alt="alt.week" loading="lazy">
+      </article>
+      <article class="cell c-hours reveal">
+        <div class="txt"><h3 data-i18n="feat.hours.t">As melhores horas do dia</h3><p data-i18n="feat.hours.p">A curva de atividade hora a hora, com o nascer e o pôr do sol e as janelas a não perder.</p></div>
+        <img class="shot" src="img/app-horas.webp" width="1116" height="840" alt="" data-i18n-alt="alt.hours" loading="lazy">
+      </article>
+      <article class="cell c-bait reveal">
+        <div class="txt"><h3 data-i18n="feat.bait.t">A isca indicada para cada dia</h3><p data-i18n="feat.bait.p">Sugerida em função da espécie, da temperatura da água e do tempo previsto.</p></div>
+        <img class="shot" src="img/app-isca.webp" width="1116" height="276" alt="" data-i18n-alt="alt.bait" loading="lazy">
+      </article>
+      <article class="cell c-widget reveal">
+        <img src="img/widget.webp" width="1050" height="510" alt="" data-i18n-alt="alt.widgetM" loading="lazy">
+        <div class="txt"><h3 data-i18n="feat.widget.t">Widgets no ecrã principal</h3><p data-i18n="feat.widget.p">A atividade do dia e da semana no teu local favorito, sempre visível, sem precisares de abrir a app.</p></div>
+      </article>
+      <article class="cell c-diary reveal">
+        <div class="txt"><h3 data-i18n="feat.diary.t">Um diário que torna a previsão mais precisa</h3><p data-i18n="feat.diary.p">Cada saída registada, com ou sem capturas, ajuda a afinar o modelo. Guarda o maior exemplar, junta uma fotografia e partilha o dia com o teu grupo.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Groups: the chat, real screen on the left -->
+  <section class="split" id="grupos">
+    <div class="phone-wrap reveal"><div class="phone"><img src="img/app-grupo.webp" width="1236" height="2580" alt="" data-i18n-alt="alt.chat" loading="lazy"></div></div>
+    <div class="split-copy">
+      <p class="eyebrow reveal" data-i18n="grp.eyebrow">Grupos e chat</p>
+      <h2 class="reveal" data-i18n="grp.title">A tua equipa de pesca, no mesmo sítio.</h2>
+      <p class="lead reveal" data-i18n="grp.lead">Cria grupos com os teus companheiros de pesca. Combinem saídas, partilhem os resultados do dia e troquem informação num chat pensado para pescadores.</p>
+      <ul class="ticks reveal">
+        <li data-i18n="grp.l1">Partilha as tuas saídas, com o maior exemplar, o peso e o tamanho</li>
+        <li data-i18n="grp.l2">Fotografias, pontos de pesca e localização no chat</li>
+        <li data-i18n="grp.l3">Alertas S.O.S. enviados de imediato a todo o grupo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- S.O.S.: why it matters, real screen on the right -->
+  <section class="split split-sos" id="sos">
+    <div class="split-copy">
+      <p class="eyebrow eyebrow-sos reveal" data-i18n="sos.eyebrow">S.O.S. · grátis para todos</p>
+      <h2 class="reveal" data-i18n="sos.title">Um botão que pode salvar uma vida.</h2>
+      <p class="lead reveal" data-i18n="sos.lead">Quem pesca está muitas vezes sozinho, em margens isoladas, de madrugada ou ao cair da noite. Uma queda, uma indisposição ou um acidente no barco podem acontecer a qualquer pessoa. Nesse momento, o que conta é que alguém saiba onde estás.</p>
+      <ul class="ticks ticks-sos reveal">
+        <li data-i18n="sos.l1">A tua posição GPS exata, atualizada em tempo real, mesmo com a app fechada</li>
+        <li data-i18n="sos.l2">SMS para até três contactos de emergência, com um link para seguirem a tua localização</li>
+        <li data-i18n="sos.l3">Alerta imediato no chat dos teus grupos</li>
+        <li data-i18n="sos.l4">Ligação ao 112 com as coordenadas à vista, prontas a ditar</li>
+      </ul>
+      <p class="sos-note reveal" data-i18n="sos.note">Incluído em todos os planos. A segurança não é uma funcionalidade Pro.</p>
+    </div>
+    <div class="phone-wrap reveal"><div class="phone phone-sos"><img src="img/app-sos.webp" width="1236" height="2580" alt="" data-i18n-alt="alt.sos" loading="lazy"></div></div>
+  </section>
+
+  <!-- How it works: sticky statement on the left, the factors revealing on the right -->
+  <section class="how" id="como">
+    <div class="how-head">
+      <h2 class="reveal" data-i18n="how.title">Previsões assentes em dados, não em palpites.</h2>
+      <p class="reveal" data-i18n="how.lead">A Esca cruza a previsão meteorológica com as preferências de cada espécie e aprende com as saídas registadas pelos pescadores.</p>
+    </div>
+    <ol class="factors">
+      <li class="reveal"><h3 data-i18n="how.f1.t">Temperatura da água</h3><p data-i18n="how.f1.p">Estimada a partir da temperatura do ar dos dias anteriores. É o fator com mais peso.</p></li>
+      <li class="reveal"><h3 data-i18n="how.f2.t">Pressão e frentes</h3><p data-i18n="how.f2.p">Conta mais a tendência do que o valor absoluto: uma descida de pressão tende a estimular a atividade do peixe.</p></li>
+      <li class="reveal"><h3 data-i18n="how.f3.t">Luz e hora do dia</h3><p data-i18n="how.f3.p">O amanhecer e o fim de tarde têm um peso diferente para cada espécie.</p></li>
+      <li class="reveal"><h3 data-i18n="how.f4.t">Vento, nuvens e chuva</h3><p data-i18n="how.f4.p">Incluindo a turvação da água após a chuva, que altera onde e como o peixe se alimenta.</p></li>
+      <li class="reveal"><h3 data-i18n="how.f5.t">Pressão de pesca</h3><p data-i18n="how.f5.p">Fins de semana e feriados, com maior afluência às margens, também são tidos em conta.</p></li>
+    </ol>
+  </section>
+
+  <!-- Plans: two glass panels side by side -->
+  <section class="plans" id="planos">
+    <h2 class="reveal" data-i18n="plans.title">Começa grátis. Passa ao Pro quando quiseres.</h2>
+    <div class="plan-grid">
+      <div class="glass plan reveal">
+        <h3 data-i18n="plans.free">Grátis</h3>
+        <p class="sub" data-i18n="plans.freeSub">Tudo o que precisas para planear o dia de hoje.</p>
+        <ul>
+          <li data-i18n="plans.f1">Previsão de hoje para o local e para cada espécie</li>
+          <li data-i18n="plans.f2">Escolha da espécie, com a classificação de atividade de cada uma</li>
+          <li data-i18n="plans.f3">Melhor janela de pesca da manhã</li>
+          <li data-i18n="plans.f4">Isca com maior probabilidade de sucesso para cada espécie</li>
+          <li data-i18n="plans.f5">Tempo atual e condições: pressão, vento, nuvens e temperatura da água</li>
+          <li data-i18n="plans.f6">Um local favorito, com aviso matinal no próprio dia</li>
+          <li data-i18n="plans.f7">Até 5 pontos de pesca guardados, com fotografia</li>
+          <li data-i18n="plans.f8">Diário de saídas e cartões para partilhar nas redes sociais</li>
+          <li data-i18n="plans.f9">Participação num grupo, com chat de texto</li>
+          <li data-i18n="plans.f10">Widgets no ecrã principal</li>
+          <li data-i18n="plans.f11">S.O.S. completo</li>
+        </ul>
+        <p class="price free-price"><b>0 €</b><small data-i18n="plans.freePrice">Sem prazo e sem cartão.</small></p>
+      </div>
+      <div class="plan plan-pro reveal">
+        <h3><span data-i18n="plans.pro">Pro</span> <span class="pro-tag">PRO</span></h3>
+        <p class="sub" data-i18n="plans.proSub">Para planear a semana e tirar o máximo partido de cada saída.</p>
+        <p class="incl" data-i18n="plans.p0">Tudo o que o Grátis inclui, e ainda:</p>
+        <ul>
+          <li data-i18n="plans.p1">Previsão a 14 dias, hora a hora</li>
+          <li data-i18n="plans.p2">Janelas da manhã e da tarde, com a atividade de cada hora</li>
+          <li data-i18n="plans.p3">Todas as iscas sugeridas, com cor e técnica de pesca</li>
+          <li data-i18n="plans.p4">Locais favoritos e pontos de pesca ilimitados</li>
+          <li data-i18n="plans.p5">Criar grupos e participar em vários, com fotografias, pontos e localização no chat</li>
+          <li data-i18n="plans.p6">Avisos para os próximos dias</li>
+          <li data-i18n="plans.p7">Modo offline: a previsão dos teus locais disponível mesmo sem rede</li>
+        </ul>
+        <p class="thanks" data-i18n="plans.thanks">Ao escolheres o Pro, contribuis diretamente para manter a Esca ativa e em evolução. Obrigado por valorizares este projeto.</p>
+        <p class="price"><b>3,99 €</b><span data-i18n="plans.month">por mês</span><small data-i18n="plans.year">ou 39,99 € por ano, com 7 dias de experiência gratuita.</small></p>
+      </div>
+    </div>
+    <p class="beta-note reveal" data-i18n="plans.beta">Durante a fase de testes não são cobrados quaisquer pagamentos.</p>
+  </section>
+
+  <!-- Install: the steps and the live download card (reads the latest release from GitHub) -->
+  <section class="install" id="instalar">
+    <div class="glass install-box reveal">
+      <div class="steps">
+        <h2 data-i18n="inst.title">Começa a usar a Esca.</h2>
+        <ol>
+          <li><b data-i18n="inst.s1.t">Descarrega</b><span data-i18n="inst.s1.p">o ficheiro de instalação (.apk) no teu telemóvel Android.</span></li>
+          <li><b data-i18n="inst.s2.t">Permite a instalação</b><span data-i18n="inst.s2.p">quando o Android o solicitar. É um passo normal nas apps instaladas fora da Play Store.</span></li>
+          <li><b data-i18n="inst.s3.t">Cria a conta</b><span data-i18n="inst.s3.p">apenas com o email, sem palavras-passe.</span></li>
+          <li><b data-i18n="inst.s4.t">Aguarda a aprovação</b><span data-i18n="inst.s4.p">e recebes 7 dias de Pro, sem qualquer compromisso.</span></li>
+        </ol>
+      </div>
+      <div class="dl">
+        <div class="dl-card">
+          <img src="logo.svg" alt="" width="64" height="64">
+          <div>
+            <b>Esca</b>
+            <span id="dl-meta" data-i18n="dl.soon">A primeira versão de testes estará disponível em breve.</span>
+          </div>
+        </div>
+        <a class="btn btn-main btn-block is-off" id="dl-btn" href="#instalar" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span id="dl-label" data-i18n="dl.soonBtn">Disponível em breve</span></a>
+        <div class="qr" id="qr" hidden><div id="qr-code"></div><span data-i18n="dl.qr">Estás no computador? Lê o código com a câmara do telemóvel.</span></div>
+        <p class="small" data-i18n="dl.iphone">Disponível para Android. A versão para iOS será lançada numa fase posterior.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="perguntas">
+    <h2 class="reveal" data-i18n="faq.title">Perguntas frequentes</h2>
+    <div class="qa">
+      <details class="reveal"><summary data-i18n="faq.q1">É seguro instalar um ficheiro .apk?</summary><p data-i18n="faq.a1">Sim, desde que o descarregues a partir deste site. O Android pede sempre confirmação para apps instaladas fora da Play Store; basta autorizar a Esca. Após a publicação na Play Store, as atualizações passam a ser feitas por lá.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q2">Porque é preciso aprovação?</summary><p data-i18n="faq.a2">A Esca está em testes com um grupo restrito de pescadores. Aprovamos cada conta individualmente para acompanhar de perto quem testa e corrigir rapidamente o que for preciso.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q3">A previsão garante peixe?</summary><p data-i18n="faq.a3">Não. É um índice de probabilidade de 0 a 100, calculado a partir do tempo previsto e das preferências de cada espécie, que se torna mais preciso com cada saída registada.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q4">Que dados guardam sobre mim?</summary><p data-i18n="faq.a4">Apenas o necessário para a app funcionar. Não vendemos dados nem mostramos publicidade. Os pormenores estão na política de privacidade, e podes apagar a conta quando quiseres.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q6">Que zonas cobre?</summary><p data-i18n="faq.a6">Nesta fase, a raia de Elvas e Badajoz: o Caia, o Guadiana, o Alqueva e as barragens e rios em redor, dos dois lados da fronteira. A cobertura será alargada progressivamente ao resto de Portugal e Espanha.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q5">Funciona sem rede?</summary><p data-i18n="faq.a5">O S.O.S. recorre a SMS quando não há dados móveis. No Pro, a previsão dos teus locais fica guardada no telemóvel, para a consultares na margem mesmo sem rede.</p></details>
+    </div>
+  </section>
 </main>
-<footer></footer>
-<script>
-(function () {
-  var T = {
-    pt: { tag: 'Previsão de pesca', intro: 'A Esca diz-te quando e onde vale a pena ir à pesca em Portugal e Espanha, do mar às barragens.',
-          list: ['A atividade de cada espécie, hora a hora, até 14 dias', 'A melhor janela da manhã e da tarde', 'A isca certa para as condições do dia', 'S.O.S. com a tua posição em tempo real, grátis para todos'],
-          soon: 'A Esca está em fase de testes. Em breve no Google Play.', legal: ['Privacidade', 'Termos', 'Apagar conta'] },
-    es: { tag: 'Pronóstico de pesca', intro: 'Esca te dice cuándo y dónde merece la pena ir a pescar en Portugal y España, del mar a los embalses.',
-          list: ['La actividad de cada especie, hora a hora, hasta 14 días', 'La mejor ventana de la mañana y de la tarde', 'El cebo adecuado para las condiciones del día', 'S.O.S. con tu posición en tiempo real, gratis para todos'],
-          soon: 'Esca está en fase de pruebas. Pronto en Google Play.', legal: ['Privacidad', 'Términos', 'Borrar cuenta'] },
-    en: { tag: 'Fishing forecast', intro: 'Esca tells you when and where fishing is worth it in Portugal and Spain, from the sea to the reservoirs.',
-          list: ['Activity for each species, hour by hour, up to 14 days', 'The best morning and afternoon window', 'The right bait for the day’s conditions', 'S.O.S. with your live position, free for everyone'],
-          soon: 'Esca is in testing. Coming soon to Google Play.', legal: ['Privacy', 'Terms', 'Delete account'] }
-  };
-  var l = (navigator.language || 'pt').slice(0, 2); var t = T[l] || T.pt;
-  document.documentElement.lang = T[l] ? l : 'pt';
-  document.getElementById('tag').textContent = t.tag;
-  document.getElementById('intro').textContent = t.intro;
-  document.getElementById('soon').textContent = t.soon;
-  var lg = T[l] ? l : 'pt';
-  ['lp', 'lt', 'ld'].forEach(function (id, i) { var a = document.getElementById(id); a.textContent = t.legal[i]; a.href += '?lang=' + lg; });
-  var ul = document.getElementById('list');
-  t.list.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
-})();
-</script>
+
+<footer class="foot">
+  <div class="foot-brand"><img src="logo.svg" alt="" width="40" height="40"><div><b>Esca</b><span data-i18n="brand.desc">Previsão de pesca</span></div></div>
+  <nav class="foot-links">
+    <a id="lp" href="privacidade/" data-i18n="legal.privacy">Privacidade</a>
+    <a id="lt" href="termos/" data-i18n="legal.terms">Termos</a>
+    <a id="ld" href="apagar-conta/" data-i18n="legal.delete">Apagar conta</a>
+    <a href="mailto:esca@elvasupport.com" data-i18n="legal.contact">Contacto</a>
+  </nav>
+  <p class="credits" data-i18n="foot.credits">Ilustrações dos peixes: direitos de imagem EDIA. © 2026 Esca, Elvas.</p>
+</footer>
+<div class="stripe" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
