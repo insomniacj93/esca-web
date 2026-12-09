@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Convite para um grupo · Esca</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Esca">
+<meta property="og:title" content="Convite para um grupo na Esca">
+<meta property="og:description" content="Toca para entrar no grupo: os teus amigos da pesca, as saídas e as capturas, no mesmo sítio.">
+<meta property="og:image" content="https://esca.elvasupport.com/og.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D2238">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+  :root { --navy: #0D2238; --navy2: #15304D; --cal: #F5F3EE; --agua: #8DB6DE; --laranja: #F26B3A; --muted: #4E6175; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--navy); color: var(--cal); display: flex; flex-direction: column; }
+  main { width: 100%; max-width: 460px; margin: 0 auto; padding: 40px 20px; flex: 1; display: flex; flex-direction: column; gap: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+  .brand img { width: 44px; height: 44px; }
+  .brand b { font: 800 26px/1 "Plus Jakarta Sans", Inter, sans-serif; }
+  .brand small { display: block; margin-top: 3px; font-size: 13px; color: var(--agua); }
+  h1 { margin: 12px 0 0; font: 800 32px/1.12 "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.02em; }
+  p { margin: 0; color: #C9D6E3; }
+  .code { background: var(--navy2); border: 1px solid rgba(141,182,222,.25); border-radius: 16px; padding: 16px 18px; }
+  .code span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--agua); }
+  .code b { display: block; margin-top: 4px; font: 800 28px/1.1 "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: .12em; word-break: break-all; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 999px;
+         font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .12s ease; }
+  .btn:active { transform: scale(.98); }
+  .main { background: #3FBF7F; color: #04241A; box-shadow: 0 10px 30px rgb(63 191 127 / .32); }
+  .line { border: 1.5px solid rgba(245,243,238,.35); color: var(--cal); }
+  .steps { margin: 0; padding-left: 20px; color: #C9D6E3; display: grid; gap: 6px; font-size: 15px; }
+  .hint { font-size: 14px; color: var(--agua); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../"><img src="../logo.svg" alt=""><span><b>Esca</b><small data-t="desc">Previsão de pesca</small></span></a>
+  <div>
+    <h1 data-t="title">Foste convidado para um grupo na Esca</h1>
+    <p style="margin-top:10px" data-t="lead">Os teus amigos da pesca, as saídas e as capturas, no mesmo sítio.</p>
+  </div>
+  <div class="code" id="code-box" hidden><span data-t="code">Código do grupo</span><b id="code"></b></div>
+  <a class="btn main" id="open" href="#" data-t="open">Abrir na app e entrar</a>
+  <a class="btn line" href="../#instalar" data-t="get">Ainda não tenho a app</a>
+  <ol class="steps">
+    <li data-t="s1">Instala a Esca e cria a tua conta.</li>
+    <li data-t="s2">Volta a este convite e toca em «Abrir na app e entrar».</li>
+    <li data-t="s3">Ou, na app, vai a Grupos → Entrar com código.</li>
+  </ol>
+  <p class="hint" id="bad" hidden data-t="bad">Este convite não tem código. Pede ao teu amigo para o enviar de novo.</p>
+</main>
+<script>
+(function () {
+  var T = {
+    es: { desc: 'Pronóstico de pesca', title: 'Te han invitado a un grupo en Esca', lead: 'Tus amigos de pesca, las salidas y las capturas, en el mismo sitio.',
+          code: 'Código del grupo', open: 'Abrir en la app y entrar', get: 'Todavía no tengo la app',
+          s1: 'Instala Esca y crea tu cuenta.', s2: 'Vuelve a esta invitación y toca «Abrir en la app y entrar».', s3: 'O, en la app, ve a Grupos → Entrar con código.',
+          bad: 'Esta invitación no tiene código. Pide a tu amigo que la envíe de nuevo.', doc: 'Invitación a un grupo · Esca' },
+    en: { desc: 'Fishing forecast', title: 'You’ve been invited to a group on Esca', lead: 'Your fishing friends, trips and catches, all in one place.',
+          code: 'Group code', open: 'Open in the app and join', get: 'I don’t have the app yet',
+          s1: 'Install Esca and create your account.', s2: 'Come back to this invite and tap «Open in the app and join».', s3: 'Or, in the app, go to Groups → Join with a code.',
+          bad: 'This invite has no code. Ask your friend to send it again.', doc: 'Group invite · Esca' }
+  };
+  var lang = (navigator.language || 'pt').slice(0, 2);
+  var t = T[lang];
+  if (t) {
+    document.documentElement.lang = lang;
+    document.title = t.doc;
+    document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (t[k]) el.textContent = t[k]; });
+  }
+  var c = (new URLSearchParams(location.search).get('c') || '').trim();
+  var open = document.getElementById('open');
+  if (!/^[A-Za-z0-9-]{3,20}$/.test(c)) { open.hidden = true; document.getElementById('bad').hidden = false; return; }
+  document.getElementById('code').textContent = c;
+  document.getElementById('code-box').hidden = false;
+  var back = location.origin + '/#instalar';
+  // Android: an intent opens the installed app, otherwise Chrome goes to the download section
+  open.href = /Android/i.test(navigator.userAgent)
+    ? 'intent://convite?c=' + encodeURIComponent(c) + '#Intent;scheme=esca;package=app.esca;S.browser_fallback_url=' + encodeURIComponent(back) + ';end'
+    : 'esca://convite?c=' + encodeURIComponent(c);
+})();
+</script>
+</body>
+</html>
