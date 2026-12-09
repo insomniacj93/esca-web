@@ -30,6 +30,8 @@
   p { margin: 0; color: #C3D2E0; }
   ul { margin: 0; padding-left: 20px; color: #C3D2E0; display: grid; gap: 6px; }
   .soon { background: #15304D; border-radius: 16px; padding: 16px 18px; color: #F5F3EE; font-weight: 600; }
+  .legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+  .legal a { color: #8DB6DE; }
   footer { height: 10px; background: linear-gradient(90deg, #F26B3A 0 33%, #E3D232 33% 66%, #2E7D5B 66%); }
 </style>
 </head>
@@ -42,6 +44,7 @@
   <p id="intro"></p>
   <ul id="list"></ul>
   <div class="soon" id="soon"></div>
+  <nav class="legal"><a id="lp" href="privacidade/">Privacidade</a><a id="lt" href="termos/">Termos</a><a id="ld" href="apagar-conta/">Apagar conta</a></nav>
 </main>
 <footer></footer>
 <script>
@@ -49,19 +52,21 @@
   var T = {
     pt: { tag: 'Previsão de pesca', intro: 'A Esca diz-te quando e onde vale a pena ir à pesca em Portugal e Espanha, do mar às barragens.',
           list: ['A atividade de cada espécie, hora a hora, até 14 dias', 'A melhor janela da manhã e da tarde', 'A isca certa para as condições do dia', 'S.O.S. com a tua posição em tempo real, grátis para todos'],
-          soon: 'A Esca está em fase de testes. Em breve no Google Play.' },
+          soon: 'A Esca está em fase de testes. Em breve no Google Play.', legal: ['Privacidade', 'Termos', 'Apagar conta'] },
     es: { tag: 'Pronóstico de pesca', intro: 'Esca te dice cuándo y dónde merece la pena ir a pescar en Portugal y España, del mar a los embalses.',
           list: ['La actividad de cada especie, hora a hora, hasta 14 días', 'La mejor ventana de la mañana y de la tarde', 'El cebo adecuado para las condiciones del día', 'S.O.S. con tu posición en tiempo real, gratis para todos'],
-          soon: 'Esca está en fase de pruebas. Pronto en Google Play.' },
+          soon: 'Esca está en fase de pruebas. Pronto en Google Play.', legal: ['Privacidad', 'Términos', 'Borrar cuenta'] },
     en: { tag: 'Fishing forecast', intro: 'Esca tells you when and where fishing is worth it in Portugal and Spain, from the sea to the reservoirs.',
           list: ['Activity for each species, hour by hour, up to 14 days', 'The best morning and afternoon window', 'The right bait for the day’s conditions', 'S.O.S. with your live position, free for everyone'],
-          soon: 'Esca is in testing. Coming soon to Google Play.' }
+          soon: 'Esca is in testing. Coming soon to Google Play.', legal: ['Privacy', 'Terms', 'Delete account'] }
   };
   var l = (navigator.language || 'pt').slice(0, 2); var t = T[l] || T.pt;
   document.documentElement.lang = T[l] ? l : 'pt';
   document.getElementById('tag').textContent = t.tag;
   document.getElementById('intro').textContent = t.intro;
   document.getElementById('soon').textContent = t.soon;
+  var lg = T[l] ? l : 'pt';
+  ['lp', 'lt', 'ld'].forEach(function (id, i) { var a = document.getElementById(id); a.textContent = t.legal[i]; a.href += '?lang=' + lg; });
   var ul = document.getElementById('list');
   t.list.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
 })();
