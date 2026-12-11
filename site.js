@@ -50,7 +50,7 @@
       'faq.q4': 'Que dados guardam sobre mim?', 'faq.a4': 'Apenas o necessário para a app funcionar. Não vendemos dados nem mostramos publicidade. Os pormenores estão na política de privacidade, e podes apagar a conta quando quiseres.',
       'faq.q5': 'Funciona sem rede?', 'faq.a5': 'O S.O.S. recorre a SMS quando não há dados móveis. No Pro, a previsão dos teus locais fica guardada no telemóvel, para a consultares na margem mesmo sem rede.',
       'brand.desc': 'Previsão de pesca', 'legal.privacy': 'Privacidade', 'legal.terms': 'Termos', 'legal.delete': 'Apagar conta', 'legal.contact': 'Contacto',
-      'foot.credits': 'Ilustrações dos peixes: direitos de imagem EDIA. © 2026 Esca, Elvas.', 'alt.widget': 'Widget pequeno da Esca', 'alt.week': 'Gráfico dos próximos 14 dias na app', 'alt.widgetM': 'Widget médio da Esca com a semana'
+      'foot.credits': 'Ilustrações dos peixes: direitos de imagem EDIA. © 2026 Esca.', 'alt.widget': 'Widget pequeno da Esca', 'alt.week': 'Gráfico dos próximos 14 dias na app', 'alt.widgetM': 'Widget médio da Esca com a semana'
     },
     es: {
       'plans.p8': 'Medalla del anzuelo dorado junto a tu nombre, en los grupos y en el perfil', 'grp.l4': 'Los usuarios Pro llevan la medalla del anzuelo dorado junto al nombre',
@@ -95,7 +95,7 @@
       'faq.q4': '¿Qué datos guardáis de mí?', 'faq.a4': 'Solo lo necesario para que la app funcione. No vendemos datos ni mostramos publicidad. Los detalles están en la política de privacidad, y puedes borrar la cuenta cuando quieras.',
       'faq.q5': '¿Funciona sin cobertura?', 'faq.a5': 'El S.O.S. usa SMS cuando no hay datos móviles. En Pro, el pronóstico de tus lugares se guarda en el móvil para consultarlo en la orilla incluso sin cobertura.',
       'brand.desc': 'Pronóstico de pesca', 'legal.privacy': 'Privacidad', 'legal.terms': 'Términos', 'legal.delete': 'Borrar cuenta', 'legal.contact': 'Contacto',
-      'foot.credits': 'Ilustraciones de los peces: derechos de imagen EDIA. © 2026 Esca, Elvas.', 'alt.widget': 'Widget pequeño de Esca', 'alt.week': 'Gráfico de los próximos 14 días en la app', 'alt.widgetM': 'Widget mediano de Esca con la semana'
+      'foot.credits': 'Ilustraciones de los peces: derechos de imagen EDIA. © 2026 Esca.', 'alt.widget': 'Widget pequeño de Esca', 'alt.week': 'Gráfico de los próximos 14 días en la app', 'alt.widgetM': 'Widget mediano de Esca con la semana'
     },
     en: {
       'plans.p8': 'The golden hook medal next to your name, in groups and on your profile', 'grp.l4': 'Pro members carry the golden hook medal next to their name',
@@ -140,7 +140,7 @@
       'faq.q4': 'What data do you keep about me?', 'faq.a4': 'Only what the app needs to work. We do not sell data or show ads. The details are in the privacy policy, and you can delete your account whenever you like.',
       'faq.q5': 'Does it work with no signal?', 'faq.a5': 'S.O.S. falls back to SMS when there is no mobile data. On Pro, the forecast for your spots is stored on your phone, so you can check it on the bank with no signal.',
       'brand.desc': 'Fishing forecast', 'legal.privacy': 'Privacy', 'legal.terms': 'Terms', 'legal.delete': 'Delete account', 'legal.contact': 'Contact',
-      'foot.credits': 'Fish illustrations: image rights EDIA. © 2026 Esca, Elvas.', 'alt.widget': 'Small Esca widget', 'alt.week': 'Next 14 days chart in the app', 'alt.widgetM': 'Medium Esca widget with the week'
+      'foot.credits': 'Fish illustrations: image rights EDIA. © 2026 Esca.', 'alt.widget': 'Small Esca widget', 'alt.week': 'Next 14 days chart in the app', 'alt.widgetM': 'Medium Esca widget with the week'
     }
   };
 

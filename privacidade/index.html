@@ -11,7 +11,7 @@
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0D2238">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../legal.css">
 </head>
 <body>
@@ -24,12 +24,12 @@
 <!-- ============================== PORTUGUÊS ============================== -->
 <section lang="pt">
 <h1>Política de privacidade</h1>
-<p class="updated">Em vigor desde 9 de dezembro de 2026 · Versão para a beta fechada</p>
+<p class="updated">Atualizada a 11 de dezembro de 2026 · Versão para a beta fechada</p>
 
 <p>A Esca é uma app de previsão de pesca para Portugal e Espanha. Esta política explica que dados pessoais tratamos, para quê, com quem os partilhamos e que direitos tens. Escrevemo-la para ser lida: se algo não estiver claro, escreve-nos.</p>
 
 <h2>1. Quem é o responsável</h2>
-<p>António Martins, Elvas, Portugal. Contacto para tudo o que diga respeito aos teus dados: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
+<p>António Martins, Portugal. Contacto para tudo o que diga respeito aos teus dados: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
 
 <h2>2. Que dados tratamos e porquê</h2>
 <table>
@@ -39,9 +39,11 @@
 <tr><td>Sexo e data de nascimento</td><td>Opcionais. Só tu os vês; não são usados para publicidade.</td><td>Consentimento (podes apagá-los quando quiseres)</td></tr>
 <tr><td>Preferências: língua, tipo de água, espécies, local favorito, avisos</td><td>Mostrar a previsão certa e enviar os avisos que escolheste.</td><td>Execução do contrato</td></tr>
 <tr><td>Localização do telemóvel</td><td>Só enquanto usas a app: mostrar os locais mais perto, guardar um ponto e, no S.O.S., enviar a tua posição. Não seguimos a tua posição em segundo plano fora do S.O.S.</td><td>Consentimento (permissão do Android)</td></tr>
-<tr><td>Diário: saídas, capturas, isca, notas</td><td>Guardar o teu histórico e, de forma agregada, melhorar a previsão.</td><td>Execução do contrato; interesse legítimo em melhorar a previsão</td></tr>
+<tr><td>Diário: saídas, capturas, peso e tamanho do maior exemplar, isca, notas e uma foto por saída</td><td>Guardar o teu histórico, partilhar a saída se o quiseres e, de forma agregada, melhorar a previsão.</td><td>Execução do contrato; interesse legítimo em melhorar a previsão</td></tr>
 <tr><td>Pontos guardados e fotos</td><td>Guardar os teus sítios. Só tu os vês, a não ser que os partilhes com os teus grupos.</td><td>Execução do contrato</td></tr>
-<tr><td>Grupos e mensagens</td><td>O chat entre membros do mesmo grupo.</td><td>Execução do contrato</td></tr>
+<tr><td>Grupos e mensagens (texto, fotos, pontos, saídas e localização que enviares)</td><td>O chat entre membros do mesmo grupo.</td><td>Execução do contrato</td></tr>
+<tr><td>Denúncias e bloqueios</td><td>Quando denuncias uma mensagem, guardamos uma cópia dela e o motivo, para a analisarmos. Quando bloqueias alguém, guardamos quem bloqueaste para esconder as mensagens dessa pessoa.</td><td>Interesse legítimo (segurança dos grupos)</td></tr>
+<tr><td>Aprovação da conta (beta fechada)</td><td>Cada conta nova é aprovada à mão; o responsável recebe um email com o endereço da conta nova.</td><td>Interesse legítimo (controlar o acesso à beta)</td></tr>
 <tr><td>Contactos de emergência (nome e telemóvel, até 3)</td><td>Enviar-lhes o alerta S.O.S. por SMS. A app só lê a agenda quando escolhes um contacto e guarda apenas os que escolheres. Ao adicioná-los, confirmas que eles aceitam receber estes alertas.</td><td>Consentimento; interesses vitais em caso de emergência</td></tr>
 <tr><td>S.O.S.: posições GPS enquanto está ativo</td><td>Mostrar a tua posição aos teus contactos e grupos através de um link que só eles recebem.</td><td>Interesses vitais; consentimento</td></tr>
 <tr><td>Identificador do telemóvel para avisos</td><td>Enviar os avisos que ativaste.</td><td>Consentimento (permissão de notificações)</td></tr>
@@ -52,22 +54,23 @@
 <h2>3. Quem trata dados por nós</h2>
 <ul>
 <li><b>Supabase</b>: base de dados, contas e ficheiros (fotos), alojados na União Europeia.</li>
-<li><b>Resend</b>: envio do email com o código de entrada, a partir da União Europeia.</li>
-<li><b>Expo</b> (EUA): entrega dos avisos ao telemóvel, se os ativares. Recebe o identificador do telemóvel e o texto do aviso.</li>
+<li><b>Resend</b> (EUA): envio dos emails (código de entrada e aviso de conta nova ao responsável), a partir da União Europeia.</li>
+<li><b>Expo</b> e <b>Google Firebase Cloud Messaging</b> (EUA): entrega dos avisos ao telemóvel, se os ativares. Recebem o identificador do telemóvel e o texto do aviso.</li>
 <li><b>GitHub Pages</b> (EUA): aloja este site e a página do S.O.S.; a página lê a posição diretamente da nossa base de dados. O mapa dessa página usa o <b>OpenStreetMap</b>.</li>
 <li><b>Open-Meteo</b>: dados do tempo. Recebe apenas as coordenadas dos locais de pesca, nunca dados teus.</li>
 </ul>
 <p>Quando há transferências para fora da União Europeia, são feitas com as garantias previstas no RGPD (cláusulas contratuais-tipo ou decisão de adequação). Quando os pagamentos do Pro abrirem, esta política será atualizada com o processador de pagamentos.</p>
+<p><b>Este site</b> não usa cookies, estatísticas nem publicidade. O alojamento (GitHub Pages) recebe o endereço IP de quem o visita, como qualquer servidor, e o botão de descarga consulta o GitHub para saber qual é a versão mais recente da app.</p>
 
 <h2>4. O que outras pessoas veem</h2>
 <ul>
-<li>Nos grupos: o teu nome, as tuas mensagens e os pontos que partilhares com o grupo.</li>
+<li>Nos grupos: o teu nome, as tuas mensagens e as fotos, pontos, saídas e localizações que enviares ao grupo, e a medalha do Pro, se o tiveres.</li>
 <li>Os teus contactos de emergência e quem receber o link do S.O.S.: o teu nome e a tua posição enquanto o S.O.S. está ativo; depois de terminado, a página só diz que terminou.</li>
 <li>Quando partilhas a previsão fora da app: só a informação do dia, o nome geral do local e a espécie, nunca as coordenadas dos teus pontos.</li>
 </ul>
 
 <h2>5. Quanto tempo guardamos</h2>
-<p>Enquanto tiveres conta. Ao apagares a conta, apagamos o perfil, o diário, os pontos e as fotos, as mensagens, os contactos de emergência, o histórico de S.O.S. e os identificadores de avisos. As cópias de segurança do fornecedor desaparecem no ciclo seguinte de cópias (até 7 dias). As previsões não são dados pessoais e são apagadas automaticamente quando passam.</p>
+<p>Enquanto tiveres conta. Ao apagares a conta, apagamos o perfil, o diário, os pontos e as fotos, as mensagens, os contactos de emergência, o histórico de S.O.S. e os identificadores de avisos. As cópias de segurança do fornecedor desaparecem no ciclo seguinte de cópias (até 7 dias). As posições do S.O.S. são apagadas 30 dias depois de o S.O.S. terminar, mesmo que mantenhas a conta. As previsões não são dados pessoais e são apagadas automaticamente quando passam.</p>
 
 <h2>6. Os teus direitos</h2>
 <p>Tens direito de acesso, retificação, apagamento, limitação, portabilidade e oposição, e de retirar o consentimento a qualquer momento. Na app podes mudar os teus dados no Perfil e apagar a conta em Perfil → Apagar conta (ver <a href="../apagar-conta/">como apagar a conta</a>). Para o resto, escreve para <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>; respondemos no prazo de um mês. Podes também apresentar queixa à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt">cnpd.pt</a>) ou, em Espanha, à Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
@@ -85,12 +88,12 @@
 <!-- ============================== ESPAÑOL ============================== -->
 <section lang="es">
 <h1>Política de privacidad</h1>
-<p class="updated">En vigor desde el 9 de diciembre de 2026 · Versión para la beta cerrada</p>
+<p class="updated">Actualizada el 11 de diciembre de 2026 · Versión para la beta cerrada</p>
 
 <p>Esca es una app de pronóstico de pesca para Portugal y España. Esta política explica qué datos personales tratamos, para qué, con quién los compartimos y qué derechos tienes. Si algo no está claro, escríbenos.</p>
 
 <h2>1. Responsable</h2>
-<p>António Martins, Elvas, Portugal. Contacto para todo lo relacionado con tus datos: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
+<p>António Martins, Portugal. Contacto para todo lo relacionado con tus datos: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
 
 <h2>2. Qué datos tratamos y para qué</h2>
 <table>
@@ -100,9 +103,11 @@
 <tr><td>Sexo y fecha de nacimiento</td><td>Opcionales. Solo los ves tú; no se usan para publicidad.</td><td>Consentimiento</td></tr>
 <tr><td>Preferencias: idioma, tipo de agua, especies, lugar favorito, avisos</td><td>Mostrar el pronóstico adecuado y enviar los avisos que elegiste.</td><td>Ejecución del contrato</td></tr>
 <tr><td>Ubicación del móvil</td><td>Solo mientras usas la app: lugares cercanos, guardar un punto y, en el S.O.S., enviar tu posición. No seguimos tu posición en segundo plano fuera del S.O.S.</td><td>Consentimiento (permiso de Android)</td></tr>
-<tr><td>Diario: salidas, capturas, cebo, notas</td><td>Guardar tu historial y, de forma agregada, mejorar el pronóstico.</td><td>Ejecución del contrato; interés legítimo</td></tr>
+<tr><td>Diario: salidas, capturas, peso y tamaño del ejemplar más grande, cebo, notas y una foto por salida</td><td>Guardar tu historial, compartir la salida si quieres y, de forma agregada, mejorar el pronóstico.</td><td>Ejecución del contrato; interés legítimo</td></tr>
 <tr><td>Puntos guardados y fotos</td><td>Guardar tus sitios. Solo los ves tú, salvo que los compartas con tus grupos.</td><td>Ejecución del contrato</td></tr>
-<tr><td>Grupos y mensajes</td><td>El chat entre miembros del mismo grupo.</td><td>Ejecución del contrato</td></tr>
+<tr><td>Grupos y mensajes (texto, fotos, puntos, salidas y ubicación que envíes)</td><td>El chat entre miembros del mismo grupo.</td><td>Ejecución del contrato</td></tr>
+<tr><td>Denuncias y bloqueos</td><td>Cuando denuncias un mensaje, guardamos una copia y el motivo para revisarlo. Cuando bloqueas a alguien, guardamos a quién para ocultarte sus mensajes.</td><td>Interés legítimo (seguridad de los grupos)</td></tr>
+<tr><td>Aprobación de la cuenta (beta cerrada)</td><td>Cada cuenta nueva se aprueba a mano; el responsable recibe un email con la dirección de la cuenta nueva.</td><td>Interés legítimo (controlar el acceso a la beta)</td></tr>
 <tr><td>Contactos de emergencia (nombre y móvil, hasta 3)</td><td>Enviarles el aviso S.O.S. por SMS. La app solo lee la agenda cuando eliges un contacto y guarda solo los que eliges. Al añadirlos, confirmas que aceptan recibir estos avisos.</td><td>Consentimiento; intereses vitales</td></tr>
 <tr><td>S.O.S.: posiciones GPS mientras está activo</td><td>Mostrar tu posición a tus contactos y grupos mediante un enlace que solo ellos reciben.</td><td>Intereses vitales; consentimiento</td></tr>
 <tr><td>Identificador del móvil para avisos</td><td>Enviar los avisos que activaste.</td><td>Consentimiento</td></tr>
@@ -113,22 +118,23 @@
 <h2>3. Quién trata datos por nosotros</h2>
 <ul>
 <li><b>Supabase</b>: base de datos, cuentas y archivos (fotos), alojados en la Unión Europea.</li>
-<li><b>Resend</b>: envío del email con el código de acceso, desde la Unión Europea.</li>
-<li><b>Expo</b> (EE. UU.): entrega de los avisos al móvil, si los activas.</li>
+<li><b>Resend</b> (EE. UU.): envío de los emails (código de acceso y aviso de cuenta nueva al responsable), desde la Unión Europea.</li>
+<li><b>Expo</b> y <b>Google Firebase Cloud Messaging</b> (EE. UU.): entrega de los avisos al móvil, si los activas. Reciben el identificador del móvil y el texto del aviso.</li>
 <li><b>GitHub Pages</b> (EE. UU.): aloja este sitio y la página del S.O.S.; el mapa usa <b>OpenStreetMap</b>.</li>
 <li><b>Open-Meteo</b>: datos del tiempo. Solo recibe las coordenadas de los lugares de pesca, nunca datos tuyos.</li>
 </ul>
 <p>Las transferencias fuera de la Unión Europea se hacen con las garantías del RGPD. Cuando se abran los pagos del Pro, esta política se actualizará con el procesador de pagos.</p>
+<p><b>Este sitio</b> no usa cookies, estadísticas ni publicidad. El alojamiento (GitHub Pages) recibe la dirección IP de quien lo visita, como cualquier servidor, y el botón de descarga consulta GitHub para saber cuál es la última versión de la app.</p>
 
 <h2>4. Qué ven otras personas</h2>
 <ul>
-<li>En los grupos: tu nombre, tus mensajes y los puntos que compartas con el grupo.</li>
+<li>En los grupos: tu nombre, tus mensajes y las fotos, puntos, salidas y ubicaciones que envíes al grupo, y la medalla del Pro, si lo tienes.</li>
 <li>Tus contactos de emergencia y quien reciba el enlace del S.O.S.: tu nombre y tu posición mientras el S.O.S. está activo.</li>
 <li>Al compartir el pronóstico fuera de la app: solo la información del día, el nombre general del lugar y la especie, nunca las coordenadas de tus puntos.</li>
 </ul>
 
 <h2>5. Cuánto tiempo los guardamos</h2>
-<p>Mientras tengas cuenta. Al borrarla, borramos el perfil, el diario, los puntos y las fotos, los mensajes, los contactos de emergencia, el historial de S.O.S. y los identificadores de avisos. Las copias de seguridad del proveedor desaparecen en el siguiente ciclo (hasta 7 días).</p>
+<p>Mientras tengas cuenta. Al borrarla, borramos el perfil, el diario, los puntos y las fotos, los mensajes, los contactos de emergencia, el historial de S.O.S. y los identificadores de avisos. Las copias de seguridad del proveedor desaparecen en el siguiente ciclo (hasta 7 días). Las posiciones del S.O.S. se borran 30 días después de terminar el S.O.S., aunque mantengas la cuenta.</p>
 
 <h2>6. Tus derechos</h2>
 <p>Acceso, rectificación, supresión, limitación, portabilidad y oposición, y retirar el consentimiento en cualquier momento. En la app puedes cambiar tus datos en el Perfil y borrar la cuenta en Perfil → Borrar cuenta (ver <a href="../apagar-conta/?lang=es">cómo borrar la cuenta</a>). Para lo demás, escribe a <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>; respondemos en un mes. También puedes reclamar ante la AEPD (<a href="https://www.aepd.es">aepd.es</a>) o la CNPD de Portugal (<a href="https://www.cnpd.pt">cnpd.pt</a>).</p>
@@ -146,12 +152,12 @@
 <!-- ============================== ENGLISH ============================== -->
 <section lang="en">
 <h1>Privacy policy</h1>
-<p class="updated">Effective 9 December 2026 · Closed beta version</p>
+<p class="updated">Updated 11 December 2026 · Closed beta version</p>
 
 <p>Esca is a fishing forecast app for Portugal and Spain. This policy explains which personal data we process, why, who we share it with and what your rights are. If anything is unclear, write to us.</p>
 
 <h2>1. Controller</h2>
-<p>António Martins, Elvas, Portugal. Contact for anything about your data: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
+<p>António Martins, Portugal. Contact for anything about your data: <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>.</p>
 
 <h2>2. What we process and why</h2>
 <table>
@@ -161,9 +167,11 @@
 <tr><td>Sex and date of birth</td><td>Optional. Only you see them; never used for advertising.</td><td>Consent</td></tr>
 <tr><td>Preferences: language, water type, species, favourite spot, alerts</td><td>Show the right forecast and send the alerts you chose.</td><td>Performance of contract</td></tr>
 <tr><td>Phone location</td><td>Only while you use the app: nearby spots, saving a pin and, during S.O.S., sending your position. We do not track you in the background outside S.O.S.</td><td>Consent (Android permission)</td></tr>
-<tr><td>Diary: trips, catches, bait, notes</td><td>Keep your history and, in aggregate, improve the forecast.</td><td>Performance of contract; legitimate interest</td></tr>
+<tr><td>Diary: trips, catches, weight and length of the biggest fish, bait, notes and one photo per trip</td><td>Keep your history, share the trip if you want to and, in aggregate, improve the forecast.</td><td>Performance of contract; legitimate interest</td></tr>
 <tr><td>Saved pins and photos</td><td>Keep your places. Only you see them unless you share them with your groups.</td><td>Performance of contract</td></tr>
-<tr><td>Groups and messages</td><td>Chat between members of the same group.</td><td>Performance of contract</td></tr>
+<tr><td>Groups and messages (text, photos, pins, trips and locations you send)</td><td>Chat between members of the same group.</td><td>Performance of contract</td></tr>
+<tr><td>Reports and blocks</td><td>When you report a message we keep a copy of it and the reason, to review it. When you block someone we keep who you blocked, to hide their messages from you.</td><td>Legitimate interest (safety of the groups)</td></tr>
+<tr><td>Account approval (closed beta)</td><td>Each new account is approved by hand; the controller receives an email with the new account's address.</td><td>Legitimate interest (controlling access to the beta)</td></tr>
 <tr><td>Emergency contacts (name and mobile, up to 3)</td><td>Send them the S.O.S. alert by SMS. The app reads your contacts only when you pick one and stores only those you pick. By adding them you confirm they agree to receive these alerts.</td><td>Consent; vital interests</td></tr>
 <tr><td>S.O.S.: GPS positions while active</td><td>Show your position to your contacts and groups through a link only they receive.</td><td>Vital interests; consent</td></tr>
 <tr><td>Phone identifier for alerts</td><td>Deliver the alerts you turned on.</td><td>Consent</td></tr>
@@ -174,22 +182,23 @@
 <h2>3. Who processes data for us</h2>
 <ul>
 <li><b>Supabase</b>: database, accounts and files (photos), hosted in the European Union.</li>
-<li><b>Resend</b>: sends the sign-in code email, from the European Union.</li>
-<li><b>Expo</b> (USA): delivers alerts to your phone, if you turn them on.</li>
+<li><b>Resend</b> (USA): sends the emails (sign-in code and new-account notice to the controller), from the European Union.</li>
+<li><b>Expo</b> and <b>Google Firebase Cloud Messaging</b> (USA): deliver alerts to your phone, if you turn them on. They receive the phone identifier and the alert text.</li>
 <li><b>GitHub Pages</b> (USA): hosts this site and the S.O.S. page; its map uses <b>OpenStreetMap</b>.</li>
 <li><b>Open-Meteo</b>: weather data. Receives only the coordinates of fishing spots, never your data.</li>
 </ul>
 <p>Transfers outside the European Union rely on GDPR safeguards. When Pro payments open, this policy will be updated with the payment processor.</p>
+<p><b>This website</b> uses no cookies, analytics or ads. The host (GitHub Pages) receives visitors' IP addresses, like any web server, and the download button asks GitHub for the latest version of the app.</p>
 
 <h2>4. What other people see</h2>
 <ul>
-<li>In groups: your name, your messages and the pins you share with the group.</li>
+<li>In groups: your name, your messages and the photos, pins, trips and locations you send to the group, and the Pro medal if you have it.</li>
 <li>Your emergency contacts and anyone who receives the S.O.S. link: your name and your position while S.O.S. is active.</li>
 <li>When you share the forecast outside the app: only today's information, the general spot name and the species, never the coordinates of your pins.</li>
 </ul>
 
 <h2>5. How long we keep data</h2>
-<p>For as long as you have an account. When you delete it, we delete your profile, diary, pins and photos, messages, emergency contacts, S.O.S. history and alert identifiers. Provider backups expire in the next backup cycle (up to 7 days).</p>
+<p>For as long as you have an account. When you delete it, we delete your profile, diary, pins and photos, messages, emergency contacts, S.O.S. history and alert identifiers. Provider backups expire in the next backup cycle (up to 7 days). S.O.S. positions are deleted 30 days after the S.O.S. ends, even if you keep your account.</p>
 
 <h2>6. Your rights</h2>
 <p>Access, rectification, erasure, restriction, portability and objection, and withdrawing consent at any time. In the app you can change your details in Profile and delete your account in Profile → Delete account (see <a href="../apagar-conta/?lang=en">how to delete your account</a>). For anything else, write to <a href="mailto:esca@elvasupport.com">esca@elvasupport.com</a>; we reply within one month. You can also complain to the Portuguese data protection authority (<a href="https://www.cnpd.pt">cnpd.pt</a>) or your local authority.</p>

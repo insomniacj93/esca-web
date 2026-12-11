@@ -19,9 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D2238">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   :root { --navy: #0D2238; --navy2: #15304D; --cal: #F5F3EE; --agua: #8DB6DE; --laranja: #F26B3A; --muted: #4E6175; }
   * { box-sizing: border-box; }
@@ -51,7 +49,7 @@
 <main>
   <a class="brand" href="../"><img src="../logo.svg" alt=""><span><b>Esca</b><small data-t="desc">Previsão de pesca</small></span></a>
   <div>
-    <h1 data-t="title">Foste convidado para um grupo na Esca</h1>
+    <h1 data-t="title">Recebeste um convite para um grupo na Esca</h1>
     <p style="margin-top:10px" data-t="lead">Os teus amigos da pesca, as saídas e as capturas, no mesmo sítio.</p>
   </div>
   <div class="code" id="code-box" hidden><span data-t="code">Código do grupo</span><b id="code"></b></div>
@@ -67,7 +65,7 @@
 <script>
 (function () {
   var T = {
-    es: { desc: 'Pronóstico de pesca', title: 'Te han invitado a un grupo en Esca', lead: 'Tus amigos de pesca, las salidas y las capturas, en el mismo sitio.',
+    es: { desc: 'Pronóstico de pesca', title: 'Has recibido una invitación a un grupo en Esca', lead: 'Tus amigos de pesca, las salidas y las capturas, en el mismo sitio.',
           code: 'Código del grupo', open: 'Abrir en la app y entrar', get: 'Todavía no tengo la app',
           s1: 'Instala Esca y crea tu cuenta.', s2: 'Vuelve a esta invitación y toca «Abrir en la app y entrar».', s3: 'O, en la app, ve a Grupos → Entrar con código.',
           bad: 'Esta invitación no tiene código. Pide a tu amigo que la envíe de nuevo.', doc: 'Invitación a un grupo · Esca' },
